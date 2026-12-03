@@ -27,6 +27,8 @@ const googleVerification =
   process.env.GOOGLE_SITE_VERIFICATION || "1v7vFaFfuFhKSe3GW54HiwZyc7bl4C7erD0mdBtvUjs";
 const naverVerification =
   process.env.NAVER_SITE_VERIFICATION || "56443ef107dccf3af56a47ede1c73e4ff988efb6";
+// 회사 네이버 계정용 코드(기존 코드와 함께 두 개 모두 출력돼요).
+const naverVerificationCompany = "2434e0c2135aeea1816675fbc8cc46466406493a";
 const bingVerification =
   process.env.BING_SITE_VERIFICATION || "F1D3F2752BEAEDBC1623145847D78812";
 
@@ -67,7 +69,9 @@ export const metadata: Metadata = {
           ...(naverVerification || bingVerification
             ? {
                 other: {
-                  ...(naverVerification ? { "naver-site-verification": naverVerification } : {}),
+                  ...(naverVerification
+                    ? { "naver-site-verification": [naverVerification, naverVerificationCompany] }
+                    : {}),
                   ...(bingVerification ? { "msvalidate.01": bingVerification } : {}),
                 },
               }
