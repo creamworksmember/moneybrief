@@ -10,7 +10,7 @@ import { baseNodes, breadcrumbNode, webPageNode, itemListNode, type Crumb } from
 export const metadata: Metadata = {
   title: "주제별 금융 가이드 — money brief",
   description:
-    "신용부터 사기 예방까지, 검증된 정보형 콘텐츠를 한곳에 모았어요. 주제별로 골라 보세요.",
+    "신용부터 사기 예방까지, 검증된 정보형 콘텐츠를 한곳에 모았어요. 주제별로 골라 보세요. 신용관리·대출상식·금융생활·금융사기예방, 네 가지 주제의 가이드를 볼 수 있어요.",
   alternates: { canonical: "/guides" },
 };
 
@@ -86,7 +86,7 @@ export default async function GuidesPage({
       type: "CollectionPage",
       name: "주제별 금융 가이드",
       description:
-        "신용부터 사기 예방까지, 검증된 정보형 콘텐츠를 한곳에 모았어요. 주제별로 골라 보세요.",
+        "신용부터 사기 예방까지, 검증된 정보형 콘텐츠를 한곳에 모았어요. 주제별로 골라 보세요. 신용관리·대출상식·금융생활·금융사기예방, 네 가지 주제의 가이드를 볼 수 있어요.",
       crumbs,
     }),
     itemListNode(
