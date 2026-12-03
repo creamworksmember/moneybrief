@@ -12,7 +12,7 @@ import { baseNodes, webPageNode, itemListNode } from "@/lib/schema";
 export const metadata: Metadata = {
   title: "money brief — 금융교육 콘텐츠 허브",
   description:
-    "money brief는 ㈜바로크레디트대부가 만든 금융교육 콘텐츠예요. 대부업·신용·정부지원을 쉬운 말로, 정확하게 알려드려요.",
+    "money brief는 ㈜바로크레디트대부가 만든 금융교육 콘텐츠예요. 대부업·신용·정부지원을 쉬운 말로, 정확하게 알려드려요. 신용관리·대출상식·금융생활·금융사기예방 가이드와 대출이자·DSR을 계산하는 금융계산기를 함께 제공해요.",
   alternates: { canonical: "/" },
 };
 
@@ -240,7 +240,7 @@ export default async function Home() {
       url: homeUrl,
       name: "money brief — 금융교육 콘텐츠 허브",
       description:
-        "money brief는 ㈜바로크레디트대부가 만든 금융교육 콘텐츠예요. 대부업·신용·정부지원을 쉬운 말로, 정확하게 알려드려요.",
+        "money brief는 ㈜바로크레디트대부가 만든 금융교육 콘텐츠예요. 대부업·신용·정부지원을 쉬운 말로, 정확하게 알려드려요. 신용관리·대출상식·금융생활·금융사기예방 가이드와 대출이자·DSR을 계산하는 금융계산기를 함께 제공해요.",
     }),
     itemListNode(
       homeUrl,

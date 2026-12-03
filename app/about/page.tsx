@@ -16,7 +16,7 @@ import {
 export const metadata: Metadata = {
   title: "운영 원칙 — money brief",
   description:
-    "money brief의 콘텐츠 제작 원칙과 금융소비자 보호정책, 운영사 정보를 안내해요.",
+    "money brief의 콘텐츠 제작 원칙과 금융소비자 보호정책, 운영사 정보를 안내해요. 법령·금융감독원 공식 자료·공인 통계를 근거로 콘텐츠를 만들고 검증하는 방식을 확인할 수 있어요.",
   alternates: { canonical: "/about" },
 };
 
@@ -76,7 +76,7 @@ export default function AboutPage() {
         type: "AboutPage",
         name: "운영 원칙",
         description:
-          "money brief의 콘텐츠 제작 원칙과 금융소비자 보호정책, 운영사 정보를 안내해요.",
+          "money brief의 콘텐츠 제작 원칙과 금융소비자 보호정책, 운영사 정보를 안내해요. 법령·금융감독원 공식 자료·공인 통계를 근거로 콘텐츠를 만들고 검증하는 방식을 확인할 수 있어요.",
         crumbs,
       }),
       // 이 페이지가 설명하는 대상이 곧 운영사 엔티티임을 명시

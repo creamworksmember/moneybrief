@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "money brief — 금융교육 콘텐츠 허브",
   description:
-    "money brief는 ㈜바로크레디트대부가 만든 금융교육 콘텐츠예요. 신용·대출·금융사기를 쉬운 말로, 정확하게 검증해 드려요.",
+    "money brief는 ㈜바로크레디트대부가 만든 금융교육 콘텐츠예요. 신용·대출·금융사기를 쉬운 말로, 정확하게 검증해 드려요. 신용관리·대출상식·금융생활·금융사기예방 가이드와 금융계산기를 한곳에서 볼 수 있어요.",
   robots: { index: true, follow: true },
   openGraph: {
     type: "website",
