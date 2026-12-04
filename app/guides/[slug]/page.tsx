@@ -254,6 +254,22 @@ export default async function GuideDetail({
           <div>
             <article className={styles.body} dangerouslySetInnerHTML={{ __html: html }} />
 
+            {/* 직접 쓴 FAQ(geo-overrides)는 스키마(FAQPage)에만 나가면 화면과 어긋나므로,
+                같은 목록을 화면에도 펼쳐 보여요. 본문에서 뽑은 FAQ는 이미 화면에 있어 대상이 아니에요. */}
+            {geo.faq && geo.faq.length > 0 && (
+              <section className={styles.faq} aria-labelledby="faq-title">
+                <h2 id="faq-title">자주 묻는 질문</h2>
+                <dl>
+                  {geo.faq.map((f) => (
+                    <div key={f.q} className={styles.faqItem}>
+                      <dt>{f.q}</dt>
+                      <dd>{f.a}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            )}
+
             {post.acf?.sources && (
               <div className={styles.sources}>
                 <h3>

@@ -256,6 +256,43 @@
   color: var(--navy);
 }
 
+/* FAQ — 스키마(FAQPage)와 같은 질문·답을 화면에 그대로 펼쳐 보여줘요 */
+.faq {
+  max-width: 760px;
+  border-top: 1px solid var(--hair);
+  margin-top: 48px;
+  padding-top: 34px;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.faq h2 {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: -0.03em;
+  line-height: 1.4;
+  margin: 0 0 22px;
+}
+.faq dl {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.faqItem dt {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.5;
+  margin: 0 0 8px;
+}
+.faqItem dd {
+  margin: 0;
+  font-size: 16.5px;
+  line-height: 1.8;
+  color: #26344c;
+}
+
 /* SOURCES */
 .sources {
   border-top: 1px solid var(--hair);
