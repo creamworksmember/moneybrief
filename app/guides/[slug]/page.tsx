@@ -10,7 +10,7 @@ import { wpFetch, stripHtml, stripEmoji, cleanSummary, getMediaMap, catImage, GU
 import { cleanBody } from "@/lib/body";
 import { getTagNames } from "@/lib/wp";
 import { guideUrl } from "@/lib/site";
-import { geoOverride } from "@/lib/geo-overrides";
+import { geoOverride, geoSources } from "@/lib/geo-overrides";
 import { splitTitle } from "@/lib/title";
 import JsonLd from "@/components/JsonLd";
 import {
@@ -155,6 +155,10 @@ export default async function GuideDetail({
   const rawBody = post.content?.rendered || "";
   // 사람이 큐레이션한 설명·키워드·FAQ가 있으면 우선 사용하고, 없으면 자동 생성으로 대체
   const geo = geoOverride(post.id);
+  // 출처: 본문 "출처" 코너 > 워드프레스 출처 칸 > 코드에 적어 둔 출처 순서로 하나만 써요.
+  const bodySources = extractSourcesFromHtml(rawBody);
+  const codeSources =
+    bodySources.length || post.acf?.sources ? [] : geoSources(post.id);
   const faq = geo.faq?.length ? geo.faq : extractFaqFromHtml(rawBody);
   const tagNames = await getTagNames(post.tags || []);
   const keywords = geo.keywords?.length ? geo.keywords : tagNames;
@@ -196,9 +200,11 @@ export default async function GuideDetail({
       wordCount: countWords(rawBody),
       readMinutes: readTime,
       // 1순위: 본문 끝 "출처" 코너, 없으면 기존 출처 칸(acf.sources)
-      citations: extractSourcesFromHtml(rawBody).length
-        ? extractSourcesFromHtml(rawBody)
-        : extractCitations(post.acf?.sources),
+      citations: bodySources.length
+        ? bodySources
+        : codeSources.length
+          ? codeSources
+          : extractCitations(post.acf?.sources),
     }),
   ];
 
@@ -280,6 +286,31 @@ export default async function GuideDetail({
                   출처
                 </h3>
                 <div dangerouslySetInnerHTML={{ __html: post.acf.sources }} />
+              </div>
+            )}
+
+            {codeSources.length > 0 && (
+              <div className={styles.sources}>
+                <h3>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+                  </svg>
+                  출처
+                </h3>
+                <ul>
+                  {codeSources.map((s) => (
+                    <li key={s.name}>
+                      {s.url ? (
+                        <a href={s.url} target="_blank" rel="noopener noreferrer">
+                          {s.name}
+                        </a>
+                      ) : (
+                        s.name
+                      )}
+                    </li>
+                  ))}
+                </ul>
               </div>
             )}
 
