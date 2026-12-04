@@ -324,3 +324,85 @@ export const GEO_OVERRIDES: Record<number, GeoOverride> = {
 
 export const geoOverride = (postId?: number): GeoOverride =>
   (postId && GEO_OVERRIDES[postId]) || {};
+
+/**
+ * 글별 출처(근거자료)
+ *
+ * 워드프레스 "출처" 칸(acf.sources)이나 본문 끝 "출처" 코너가 이미 있으면 그쪽이 우선이고,
+ * 둘 다 없는 글에만 여기 값이 화면과 구조화 데이터(citations)에 함께 나가요.
+ * 키는 위와 같이 워드프레스 글 ID 입니다.
+ *
+ * ── 넣는 원칙 ──
+ * - 공식 기관 원문을 직접 열어 글 속 숫자·제도와 맞는지 확인한 것만 넣어요.
+ * - url 을 못 찾은 것은 name 만 적어요(링크 없이 출처 이름만 표시).
+ */
+export type GeoSource = { name: string; url?: string };
+
+export const GEO_SOURCES: Record<number, GeoSource[]> = {
+  // 안 쓰는 신용카드, 해지하는 게 나을까요?
+  531: [
+    {
+      name: "금융위원회 보도자료 「어카운트인포로 휴면카드 일괄 조회·해지」(2024.9.25)",
+      url: "https://fsc.go.kr/po010101/83128?curPage=6",
+    },
+  ],
+  // 7월부터 대출금리 계산법이 바뀌었어요
+  525: [
+    {
+      name: "금융위원회 「7월 1일부터 은행 신규대출의 금리부담이 완화됩니다」(2026.6.30)",
+      url: "https://eiec.kdi.re.kr/policy/materialView.do?num=283367",
+    },
+  ],
+  // 학자금 대출, 빨리 상환하는 게 나을까요?
+  516: [
+    {
+      name: "한국장학재단 학자금대출 안내(2026년 2학기 연 1.7%)",
+      url: "https://www.kosaf.go.kr/ko/tuition.do?pg=tuition04_02_01",
+    },
+  ],
+  // 신용점수 높으면 무조건 대출이 잘 나오나요?
+  500: [
+    {
+      name: "금융위원회 보도자료 「3단계 스트레스 DSR 시행방안 확정·발표」(2025.5.20)",
+      url: "https://www.fsc.go.kr/po010101/84617?curPage=95",
+    },
+    {
+      name: "정책브리핑 「2026년도 가계부채 관리방안」(DSR 은행 40%·2금융 50%)",
+      url: "https://www.korea.kr/news/policyNewsView.do?newsId=148970085",
+    },
+  ],
+  // "기존 대출 갚으면 저금리로 갈아태워 드릴게요" 이 전화, 받으셨나요?
+  512: [{ name: "금융감독원 소비자경보 「대출빙자형 보이스피싱」(2025.5.21)" }],
+  // 연체되기 전에 먼저, 채무조정을 요청할 수 있을까요?
+  477: [
+    {
+      name: "금융위원회 보도자료 「개인채무자보호법 시행」(2024.10.16)",
+      url: "https://fsc.go.kr/po010107/83207?curPage=82",
+    },
+    {
+      name: "금융위원회 보도자료 「개인채무자보호법 감독규정 개정안 의결」(2026.7.1)",
+      url: "https://fsc.go.kr/po010101/87234?curPage=20",
+    },
+  ],
+  // 택배·청첩장·부고 문자, 진짜인지 어떻게 구별할까요?
+  458: [
+    {
+      name: "한국인터넷진흥원(KISA) 스미싱·큐싱 상담 및 신고 안내",
+      url: "https://www.kisa.or.kr/1020601",
+    },
+  ],
+  // 고정금리 vs 변동금리
+  492: [{ name: "한국은행 금융통화위원회 통화정책방향(2026.8.27)" }],
+  // 통장 하나 빌려줬을 뿐인데, 저도 처벌받나요?
+  385: [{ name: "전자금융거래법 제6조(접근매체의 선정과 사용 및 관리)" }],
+  // 2026년 서민금융정책, 저도 해당될까요?
+  408: [
+    {
+      name: "정책브리핑 「2026년 새해부터 달라지는 금융제도③」(햇살론 개편 2026.1.2)",
+      url: "https://www.korea.kr/news/policyNewsView.do?newsId=148957607",
+    },
+  ],
+};
+
+export const geoSources = (postId?: number): GeoSource[] =>
+  (postId && GEO_SOURCES[postId]) || [];
