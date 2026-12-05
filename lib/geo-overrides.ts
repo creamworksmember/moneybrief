@@ -380,6 +380,14 @@ export const GEO_SOURCES: Record<number, GeoSource[]> = {
       url: "https://fsc.go.kr/po010107/83207?curPage=82",
     },
     {
+      name: "금융위원회 「개인금융채권법 시행령·감독규정 입법예고」(추심 7일 7회 제한, 2024.6.4)",
+      url: "https://www.korea.kr/news/policyNewsView.do?newsId=148931110",
+    },
+    {
+      name: "금융위원회 보도참고 「채무고민, 이제 신용회복위원회(1600-5500)와 함께하세요」(2019.9.20)",
+      url: "https://fsc.go.kr/no010101/73873",
+    },
+    {
       name: "금융위원회 보도자료 「개인채무자보호법 감독규정 개정안 의결」(2026.7.1)",
       url: "https://fsc.go.kr/po010101/87234?curPage=20",
     },
@@ -389,6 +397,14 @@ export const GEO_SOURCES: Record<number, GeoSource[]> = {
     {
       name: "한국인터넷진흥원(KISA) 스미싱·큐싱 상담 및 신고 안내",
       url: "https://www.kisa.or.kr/1020601",
+    },
+    {
+      name: "금융감독원 금융꿀팁 158 「비대면 금융사기 예방 8가지 보안서비스」(2025.10.1)",
+      url: "https://eiec.kdi.re.kr/policy/materialView.do?num=271852",
+    },
+    {
+      name: "금융위원회 「본인계좌 일괄지급정지 서비스」 안내(2024.1.25)",
+      url: "https://fsc.go.kr/no040101?cnId=2076",
     },
   ],
   // 고정금리 vs 변동금리
