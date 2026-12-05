@@ -376,7 +376,12 @@ export const GEO_SOURCES: Record<number, GeoSource[]> = {
     },
   ],
   // "기존 대출 갚으면 저금리로 갈아태워 드릴게요" 이 전화, 받으셨나요?
-  512: [{ name: "금융감독원 소비자경보 「대출빙자형 보이스피싱」(2025.5.21)" }],
+  512: [
+    {
+      name: "금융감독원 소비자경보 「저금리 대출의 유혹, 대출빙자형 보이스피싱」(2025.5.21)",
+      url: "https://eiec.kdi.re.kr/policy/materialView.do?num=266809",
+    },
+  ],
   // 연체되기 전에 먼저, 채무조정을 요청할 수 있을까요?
   477: [
     {
@@ -416,9 +421,19 @@ export const GEO_SOURCES: Record<number, GeoSource[]> = {
     },
   ],
   // 고정금리 vs 변동금리
-  492: [{ name: "한국은행 금융통화위원회 통화정책방향(2026.8.27)" }],
+  492: [
+    {
+      name: "한국은행 금융통화위원회 통화정책방향(2026.8.27)",
+      url: "https://www.bok.or.kr/portal/singl/crncyPolicyDrcMtg/listYear.do?menuNo=200755",
+    },
+  ],
   // 통장 하나 빌려줬을 뿐인데, 저도 처벌받나요?
-  385: [{ name: "전자금융거래법 제6조(접근매체의 선정과 사용 및 관리)" }],
+  385: [
+    {
+      name: "전자금융거래법 제6조(접근매체의 선정과 사용 및 관리)",
+      url: "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%A0%84%EC%9E%90%EA%B8%88%EC%9C%B5%EA%B1%B0%EB%9E%98%EB%B2%95",
+    },
+  ],
   // 2026년 서민금융정책, 저도 해당될까요?
   408: [
     {
@@ -427,6 +442,14 @@ export const GEO_SOURCES: Record<number, GeoSource[]> = {
     },
   ],
 };
+
+// 휴대폰 요금·세금 밀려도 신용점수에 영향 있나요?
+GEO_SOURCES[436] = [
+  {
+    name: "금융감독원 설명 「단기연체정보 등록 기준 변경(2026.7)」(머니투데이 2026.9.26 보도)",
+    url: "https://www.mt.co.kr/finance/2026/09/26/2026092311585934296",
+  },
+];
 
 // 대출 조회하면 신용점수가 떨어지나요? 관련 2편
 const CREDIT_INQUIRY_SOURCES: GeoSource[] = [
