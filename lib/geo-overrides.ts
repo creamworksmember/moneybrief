@@ -345,6 +345,10 @@ export const GEO_SOURCES: Record<number, GeoSource[]> = {
       name: "금융위원회 보도자료 「어카운트인포로 휴면카드 일괄 조회·해지」(2024.9.25)",
       url: "https://fsc.go.kr/po010101/83128?curPage=6",
     },
+    {
+      name: "여신금융협회 집계 「2026년 상반기 전업 카드사 휴면카드 1,767만 장」(더팩트 보도)",
+      url: "https://news.tf.co.kr/read/economy/2377097.htm",
+    },
   ],
   // 7월부터 대출금리 계산법이 바뀌었어요
   525: [
@@ -388,6 +392,10 @@ export const GEO_SOURCES: Record<number, GeoSource[]> = {
       url: "https://fsc.go.kr/no010101/73873",
     },
     {
+      name: "금융위원회 「연체자 보호와 신속한 재기 지원을 위한 개인 연체채권 관리 강화방안」(2026.2.26)",
+      url: "https://fsc.go.kr/po010107/86335?curPage=1",
+    },
+    {
       name: "금융위원회 보도자료 「개인채무자보호법 감독규정 개정안 의결」(2026.7.1)",
       url: "https://fsc.go.kr/po010101/87234?curPage=20",
     },
@@ -419,6 +427,16 @@ export const GEO_SOURCES: Record<number, GeoSource[]> = {
     },
   ],
 };
+
+// 대출 조회하면 신용점수가 떨어지나요? 관련 2편
+const CREDIT_INQUIRY_SOURCES: GeoSource[] = [
+  {
+    name: "금융위원회 「서민금융 기반강화 종합대책」 브리핑(2011.4.18, 신용조회기록 신용평가 미반영·10월 적용)",
+    url: "https://fsc.go.kr/no010103/24406",
+  },
+];
+GEO_SOURCES[415] = CREDIT_INQUIRY_SOURCES;
+GEO_SOURCES[421] = CREDIT_INQUIRY_SOURCES;
 
 export const geoSources = (postId?: number): GeoSource[] =>
   (postId && GEO_SOURCES[postId]) || [];
