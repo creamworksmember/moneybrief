@@ -211,6 +211,8 @@ export default async function GuideDetail({
   return (
     <>
       <JsonLd nodes={jsonLd} />
+      {/* 추적 코드(Analytics)가 읽어 가는 눈에 안 보이는 표식: 이 글의 주제(카테고리) */}
+      <div hidden data-content-group={catLabel} />
       <ReadingProgress />
 
       <div className={styles.artHead}>
