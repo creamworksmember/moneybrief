@@ -13,6 +13,12 @@
  *                       → GEO(생성형 검색 최적화) 성과를 직접 확인하는 지표예요.
  *
  * 체류시간은 탭이 보이는 동안만 누적해요(백그라운드 시간 제외).
+ *
+ * 콘텐츠 구분 (GA 트래킹 규칙판 4번)
+ *  - 위 5개 이벤트 모두에 content_type(페이지 종류), content_group(글 주제)을 붙여요.
+ *  - content_type: home / guide / tool / about  (주소로 판별)
+ *  - content_group: 글 페이지가 심어 둔 카테고리 이름 (없으면 보내지 않음)
+ *  - GTM 자동 page_view 에는 아직 붙지 않아요(컨테이너 로드 시점이 앞서서).
  */
 
 import { Suspense, useEffect, useRef } from "react";
@@ -55,6 +61,25 @@ const AI_REFERRERS: [RegExp, string][] = [
   [/(^|\.)felo\.ai$/, "Felo"],
 ];
 
+/** 주소로 페이지 종류를 판별. 새 최상위 페이지가 생기면 여기에 추가해요. */
+function detectContentType(path: string): string {
+  if (path === "/") return "home";
+  if (path === "/guides" || path.startsWith("/guides/")) return "guide";
+  if (path.startsWith("/calculator")) return "tool";
+  if (path.startsWith("/about")) return "about";
+  return "other";
+}
+
+/** 두 값을 한꺼번에 반환. content_group 은 글 페이지의 표식에서 읽어요(없으면 생략). */
+function contentMeta(path: string): DL {
+  const meta: DL = { content_type: detectContentType(path) };
+  const group = document
+    .querySelector("[data-content-group]")
+    ?.getAttribute("data-content-group");
+  if (group) meta.content_group = group;
+  return meta;
+}
+
 function detectAiSource(): string | null {
   // 1) ChatGPT 등은 링크에 utm_source 를 붙여 보내요.
   const utm = new URLSearchParams(window.location.search).get("utm_source") || "";
@@ -82,6 +107,10 @@ function Tracker() {
   const isFirst = useRef(true);
 
   useEffect(() => {
+    // 이 페이지의 콘텐츠 구분 값은 들어온 시점에 잡아 둬요.
+    // (페이지를 떠날 때 보내는 마지막 이벤트가 새 페이지 값을 달고 나가는 것을 막기 위해)
+    let meta = contentMeta(pathname);
+
     // ---------- 1) SPA 페이지뷰 ----------
     let pvTimer = 0;
     if (isFirst.current) {
@@ -91,6 +120,7 @@ function Tracker() {
       const aiSource = detectAiSource();
       if (aiSource) {
         push({
+          ...meta,
           event: "ai_referral",
           ai_source: aiSource,
           page_path: pagePath,
@@ -100,6 +130,7 @@ function Tracker() {
     } else {
       pvTimer = window.setTimeout(() => {
         push({
+          ...meta,
           event: "spa_page_view",
           page_path: pagePath,
           page_location: window.location.href,
@@ -149,6 +180,7 @@ function Tracker() {
         if (maxPercent >= m && !firedScroll.has(m)) {
           firedScroll.add(m);
           push({
+            ...meta,
             event: "scroll_depth",
             percent_scrolled: m,
             page_path: pagePath,
@@ -164,6 +196,7 @@ function Tracker() {
         if (s >= m && !firedTime.has(m)) {
           firedTime.add(m);
           push({
+            ...meta,
             event: "time_on_page",
             seconds: m,
             time_milestone: m + "s",
@@ -181,6 +214,7 @@ function Tracker() {
       if (delta <= 0) return;
       sentSec = s;
       push({
+        ...meta,
         event: "page_engagement",
         engagement_seconds: delta,
         total_seconds: s,
@@ -215,7 +249,11 @@ function Tracker() {
 
     const timer = window.setInterval(checkTime, 5000);
     // 이미지/폰트 로딩 후 문서 높이가 확정되면 한 번 측정
-    const settleTimer = window.setTimeout(checkScroll, 1200);
+    const settleTimer = window.setTimeout(() => {
+      // 글 주제 표식이 늦게 붙은 경우를 위해 한 번 더 읽어요.
+      if (!meta.content_group) meta = contentMeta(pathname);
+      checkScroll();
+    }, 1200);
 
     return () => {
       // 라우팅으로 페이지를 떠날 때 남은 체류시간을 마저 보냄
@@ -230,7 +268,7 @@ function Tracker() {
       document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("pagehide", onPageHide);
     };
-  }, [pagePath]);
+  }, [pagePath, pathname]);
 
   return null;
 }
