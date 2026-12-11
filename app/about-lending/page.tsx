@@ -14,7 +14,7 @@ import {
 export const metadata: Metadata = {
   title: "바로알기 — 대부업 바로 알기 | money brief",
   description:
-    "대부업에 대한 흔한 오해, 합법 대부업과 불법 사금융의 차이, 위험 신호, 이용 전 체크리스트와 자주 묻는 질문을 한곳에 정리했어요.",
+    "대부업에 대한 흔한 오해(불법 여부·신용점수 영향), 합법 대부업과 불법 사금융의 차이, 선입금·수수료 요구 같은 위험 신호, 이용 전 체크리스트와 자주 묻는 질문을 한곳에 정리했어요.",
   alternates: { canonical: "/about-lending" },
 };
 
@@ -32,7 +32,7 @@ export default function AboutLendingPage() {
       url: pageUrl,
       name: "대부업 바로 알기",
       description:
-        "대부업에 대한 흔한 오해, 합법 대부업과 불법 사금융의 차이, 위험 신호, 이용 전 체크리스트와 자주 묻는 질문을 한곳에 정리했어요.",
+        "대부업에 대한 흔한 오해(불법 여부·신용점수 영향), 합법 대부업과 불법 사금융의 차이, 선입금·수수료 요구 같은 위험 신호, 이용 전 체크리스트와 자주 묻는 질문을 한곳에 정리했어요.",
       crumbs,
       faq: FAQS,
       reviewed: true,
