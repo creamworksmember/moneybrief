@@ -252,7 +252,7 @@ export default async function GuideDetail({
         <div className={styles.wrap}>
           <div className={styles.heroImg}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={heroImage} alt="" />
+            <img src={heroImage} alt={title} />
           </div>
         </div>
       </div>

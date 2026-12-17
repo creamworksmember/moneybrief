@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "money brief",
     locale: "ko_KR",
-    url: SITE_URL,
+    url: `${SITE_URL}/`,
     title: "money brief — 금융교육 콘텐츠 허브",
     description:
       "신용·대출·금융사기를 쉬운 말로, 정확하게 검증해 드려요.",
