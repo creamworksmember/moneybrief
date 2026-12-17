@@ -48,7 +48,9 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: "*",
         allow: "/",
         // 검색 결과에 노출될 필요가 없는 내부 경로
-        disallow: ["/api/", "/_next/static/chunks/", "/*?*utm_"],
+        // (/_next/static/ 은 막지 않아요: 구글이 화면을 그릴 때 필요한 JS·CSS 파일이라
+        //  막으면 페이지를 제대로 읽지 못해요.)
+        disallow: ["/api/", "/*?*utm_"],
       },
       ...AI_CRAWLERS.map((userAgent) => ({ userAgent, allow: "/" })),
     ],
